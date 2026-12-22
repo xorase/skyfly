@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyFly - Pemesanan Tiket Pesawat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <!-- HALAMAN LOGIN -->
+  <section id="loginPage" class="login-page">
+    <div class="sky-bg" aria-hidden="true">
+      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+      <span class="flying-plane">✈</span>
+    </div>
+    <div class="login-card">
+      <div class="brand-logo">✈</div>
+      <h1>SkyFly</h1>
+      <p class="muted">Masuk sebagai pengguna atau admin dengan satu halaman login</p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Masukkan username" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Masukkan password" required autocomplete="current-password">
+
+        <button type="submit" class="btn primary full">Masuk →</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <label for="regName">Nama Lengkap</label>
+        <input type="text" id="regName" placeholder="Nama Anda" required autocomplete="name">
+
+        <div class="two-col">
+          <div>
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="nama@email.com" required autocomplete="email">
+          </div>
+          <div>
+            <label for="regPhone">Telepon</label>
+            <input type="tel" id="regPhone" placeholder="08xxxxxxxxxx" required autocomplete="tel">
+          </div>
+        </div>
+
+        <label for="regUsername">Username</label>
+        <input type="text" id="regUsername" placeholder="4-20 huruf/angka/_" required autocomplete="username">
+
+        <div class="two-col">
+          <div>
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Min. 6 karakter" required autocomplete="new-password">
+          </div>
+          <div>
+            <label for="regPassword2">Ulangi Password</label>
+            <input type="password" id="regPassword2" placeholder="Ulangi" required autocomplete="new-password">
+          </div>
+        </div>
+
+        <button type="submit" class="btn primary full">Buat Akun</button>
+        <p id="registerMessage" class="message"></p>
+      </form>
+
+      <p class="login-switch" id="switchRow">
+        <span id="switchText">Belum punya akun?</span>
+        <a href="#" id="switchLink">Daftar sekarang</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="appPage" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><span>✈</span> SkyFly</div>
+      <p class="sidebar-caption">MENU UTAMA</p>
+      <button class="nav-link active" data-page="dashboard"><i>▦</i> <span id="navDashboard">Dashboard</span></button>
+      <button class="nav-link" data-page="booking"><i>＋</i> Pemesanan Tiket</button>
+      <button class="nav-link" data-page="reports"><i>▤</i> <span id="navReports">Laporan</span></button>
+      <button class="nav-link" data-page="users" data-only="admin"><i>☰</i> Pengguna</button>
+      <button id="logoutBtn" class="nav-link logout"><i>↪</i> Keluar</button>
+      <div class="sidebar-user">
+        <span class="avatar" id="sideAvatar">A</span>
+        <div><b id="sideName">-</b><small id="sideRole">-</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="muted">Sistem Informasi</span>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="admin-label"><span class="dot"></span> <span id="userLabel">Admin</span></div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboardPage" class="page">
+        <div class="welcome-banner">
+          <div class="banner-text">
+            <span class="eyebrow">SELAMAT DATANG DI SKYFLY</span>
+            <h1 id="welcomeTitle">Perjalanan Anda Dimulai Di Sini</h1>
+            <p id="welcomeText">Pesan tiket ke <b id="cityCount">100+</b> kota di Indonesia dan seluruh dunia dengan mudah dan cepat.</p>
+            <button class="btn light" data-go="booking">＋ Pesan Tiket</button>
+          </div>
+          <div class="plane-art" aria-hidden="true">✈</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card s1">
+            <span class="stat-icon">🎫</span>
+            <p>Total Pemesanan</p>
+            <h2 id="totalBookings">0</h2>
+          </div>
+          <div class="stat-card s2">
+            <span class="stat-icon">👥</span>
+            <p>Total Penumpang</p>
+            <h2 id="totalPassengers">0</h2>
+          </div>
+          <div class="stat-card s3">
+            <span class="stat-icon">💰</span>
+            <p id="revenueLabel">Total Pendapatan</p>
+            <h2 id="totalRevenue">Rp0</h2>
+          </div>
+          <div class="stat-card s5" data-only="admin">
+            <span class="stat-icon">🧑</span>
+            <p>Pengguna Terdaftar</p>
+            <h2 id="totalUsers">0</h2>
+          </div>
+          <div class="stat-card s4">
+            <span class="stat-icon">⏳</span>
+            <p>Menunggu Pembayaran</p>
+            <h2 id="pendingBookings">0</h2>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Destinasi Populer</h3>
+              <p class="muted">Harga mulai dari Jakarta (ekonomi, per orang) — klik untuk memesan</p>
+            </div>
+          </div>
+          <div id="popularGrid" class="popular-grid"></div>
+          <p class="photo-credit">Foto: Wikipedia &amp; Wikimedia Commons (lisensi terbuka). Dimuat otomatis saat online.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3 id="recentTitle">Pemesanan Terbaru</h3>
+              <p class="muted">Daftar transaksi tiket terakhir</p>
+            </div>
+            <button class="btn secondary" data-go="reports">Lihat Laporan</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Penumpang</th>
+                  <th>Rute</th>
+                  <th>Tanggal</th>
+                  <th>Total Harga</th>
+                </tr>
+              </thead>
+              <tbody id="recentRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM PEMESANAN -->
+      <section id="bookingPage" class="page hidden">
+        <div class="section-intro">
+          <h2>Form Pemesanan Tiket</h2>
+          <p>Lengkapi data penumpang dan perjalanan di bawah ini.</p>
+        </div>
+
+        <div class="panel">
+          <form id="bookingForm">
+            <h3><span class="step">1</span> Data Penumpang</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="passengerName">Nama Lengkap</label>
+                <input type="text" id="passengerName" required placeholder="Nama sesuai identitas">
+              </div>
+              <div class="form-group">
+                <label for="identityNumber">Nomor Identitas</label>
+                <input type="text" id="identityNumber" required placeholder="No. KTP (domestik) / Paspor (internasional)">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required placeholder="nama@email.com">
+              </div>
+              <div class="form-group">
+                <label for="phone">Nomor Telepon</label>
+                <input type="tel" id="phone" required placeholder="08xxxxxxxxxx">
+              </div>
+            </div>
+
+            <hr>
+            <h3><span class="step">2</span> Data Perjalanan</h3>
+
+            <div class="route-picker">
+              <div class="form-group">
+                <label for="origin">Kota Keberangkatan</label>
+                <select id="origin" required></select>
+              </div>
+              <button type="button" id="swapBtn" class="swap-btn" title="Tukar kota" aria-label="Tukar kota asal dan tujuan">⇄</button>
+              <div class="form-group">
+                <label for="destination">Kota Tujuan</label>
+                <select id="destination" required></select>
+              </div>
+            </div>
+
+            <div id="routeInfo" class="route-info hidden"></div>
+            <div id="airportInfo" class="airport-pair hidden"></div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="departureDate">Tanggal Keberangkatan</label>
+                <input type="date" id="departureDate" required>
+              </div>
+              <div class="form-group">
+                <label for="airline">Maskapai</label>
+                <select id="airline" required>
+                  <option value="">Pilih maskapai</option>
+                  <optgroup label="Domestik &amp; Regional">
+                    <option>Garuda Indonesia</option>
+                    <option>Lion Air</option>
+                    <option>Batik Air</option>
+                    <option>Citilink</option>
+                    <option>AirAsia</option>
+                    <option>Super Air Jet</option>
+                    <option>Pelita Air</option>
+                  </optgroup>
+                  <optgroup label="Internasional">
+                    <option>Singapore Airlines</option>
+                    <option>Emirates</option>
+                    <option>Qatar Airways</option>
+                    <option>Turkish Airlines</option>
+                    <option>Japan Airlines</option>
+                    <option>Cathay Pacific</option>
+                    <option>Qantas</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="passengerCount">Jumlah Penumpang</label>
+                <input type="number" id="passengerCount" min="1" max="10" value="1" required>
+              </div>
+              <div class="form-group">
+                <label for="flightClass">Kelas Penerbangan</label>
+                <select id="flightClass" required>
+                  <option value="Ekonomi">Ekonomi</option>
+                  <option value="Bisnis">Bisnis</option>
+                  <option value="First Class">First Class</option>
+                </select>
+              </div>
+            </div>
+
+            <hr>
+            <h3><span class="step">3</span> Metode Pembayaran</h3>
+            <div id="payMethods" class="pay-grid" role="radiogroup" aria-label="Metode pembayaran"></div>
+
+            <div id="payDetail" class="pay-detail hidden">
+              <div class="form-group">
+                <label for="paymentProvider" id="providerLabel">Pilih</label>
+                <select id="paymentProvider"></select>
+              </div>
+              <div id="cardFields" class="form-grid hidden">
+                <div class="form-group">
+                  <label for="cardName">Nama di Kartu</label>
+                  <input type="text" id="cardName" placeholder="SESUAI KARTU" autocomplete="cc-name">
+                </div>
+                <div class="form-group">
+                  <label for="cardNumber">Nomor Kartu</label>
+                  <input type="text" id="cardNumber" inputmode="numeric" maxlength="23" placeholder="0000 0000 0000 0000" autocomplete="cc-number">
+                </div>
+                <div class="form-group">
+                  <label for="cardExp">Berlaku Hingga</label>
+                  <input type="text" id="cardExp" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp">
+                </div>
+                <div class="form-group">
+                  <label for="cardCvv">CVV</label>
+                  <input type="password" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="•••" autocomplete="cc-csc">
+                </div>
+              </div>
+              <p id="payHint" class="pay-hint"></p>
+            </div>
+
+            <div class="price-preview">
+              <div>
+                <span>Estimasi total pembayaran</span>
+                <small id="priceNote">Pilih rute dan kelas penerbangan</small>
+              </div>
+              <strong id="pricePreview">Rp0</strong>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Proses Pemesanan</button>
+              <button type="reset" class="btn secondary">Reset Form</button>
+            </div>
+            <p id="bookingMessage" class="message"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section id="reportsPage" class="page hidden">
+        <div class="section-intro">
+          <h2 id="reportsTitle">Laporan Pemesanan</h2>
+          <p id="reportsDesc">Data seluruh transaksi pemesanan tiket pesawat.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Data Transaksi</h3>
+            <button id="exportBtn" class="btn primary">⬇ Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Nama Penumpang</th>
+                  <th>Rute</th>
+                  <th>Tanggal &amp; Maskapai</th>
+                  <th>Total</th>
+                  <th>Pembayaran</th>
+                  <th data-only="admin">Pemesan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="reportRows"></tbody>
+            </table>
+          </div>
+          <p id="emptyReport" class="muted empty-state">Belum ada data pemesanan.</p>
+        </div>
+      </section>
+
+      <!-- PENGGUNA (ADMIN) -->
+      <section id="usersPage" class="page hidden">
+        <div class="section-intro">
+          <h2>Kelola Pengguna</h2>
+          <p>Daftar akun yang terdaftar di SkyFly beserta aktivitas pemesanannya.</p>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Nama</th>
+                  <th>Kontak</th>
+                  <th>Peran</th>
+                  <th>Pesanan</th>
+                  <th>Total Belanja</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="userRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL TIKET -->
+  <div id="ticketModal" class="modal hidden">
+    <div class="ticket-card">
+      <button id="closeTicket" class="close-btn" aria-label="Tutup">×</button>
+      <div class="ticket-header">
+        <div>
+          <strong>✈ SKYFLY</strong>
+          <small>E-TICKET / BOARDING PASS</small>
+        </div>
+        <span id="ticketStatus" class="ticket-status">BOOKED</span>
+      </div>
+      <div id="ticketContent"></div>
+      <div class="qr-area">
+        <div id="qrcode"></div>
+        <p>Scan QR Code untuk melihat data tiket</p>
+      </div>
+      <button id="printTicket" class="btn primary full">Cetak Tiket</button>
+    </div>
+  </div>
+
+  <!-- MODAL PEMBAYARAN -->
+  <div id="payModal" class="modal hidden">
+    <div class="pay-card">
+      <button id="closePay" class="close-btn dark" aria-label="Tutup">×</button>
+      <div id="payContent"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
